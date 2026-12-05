@@ -1,0 +1,18 @@
+name: Frontend tests
+on:
+  push:
+    paths: [ 'public/**', 'tests/**', '.github/workflows/frontend-tests.yml' ]
+  pull_request:
+    paths: [ 'public/**', 'tests/**' ]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with: { node-version: '22', cache: 'npm', cache-dependency-path: tests/package.json }
+      - working-directory: tests
+        run: npm install
+      - working-directory: tests
+        run: npm test

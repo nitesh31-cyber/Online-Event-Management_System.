@@ -1,0 +1,7 @@
+{
+  "name": "gatherly-frontend-tests",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "test": "node run.js" },
+  "devDependencies": { "jsdom": "^25.0.0" }
+}
